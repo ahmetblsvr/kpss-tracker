@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KPSS Gün Planlayıcı</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=1.0.1">
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Status Bar Mimic -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="brand-text">
+                    <h1>KPSS Hedef</h1>
+                    <span class="sub-text"></span>
+                </div>
+            </div>
+            <div class="countdown-badge">
+                <span class="days-left" id="header-countdown">85</span>
+                <span class="label">Gün Kaldı</span>
+            </div>
+        </header>
+
+        <!-- Main Content Scroll Area -->
+        <main class="app-content" id="app-content">
+
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-pane active">
+                <div class="welcome-card">
+                    <div class="welcome-bg-glow"></div>
+                    <div class="welcome-info">
+                        <h2 id="welcome-text">İyi Çalışmalar, Ahmet!</h2>
+                        <p id="welcome-subtitle">Bugün 85 günlük maratonun 1. günündesin. Haydi başlayalım!</p>
+                    </div>
+                    <div class="overall-progress-container">
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" id="overall-progress-bar" style="width: 1.2%"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span>Genel İlerleme</span>
+                            <span id="overall-progress-percent">1.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Daily Summary Grid -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="icon-wrap color-tarih"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="card-details">
+                            <span class="card-title">Bugünkü Süre</span>
+                            <span class="card-val" id="today-study-time">0 dk</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="icon-wrap color-math"><i class="fa-solid fa-pen-nib"></i></div>
+                        <div class="card-details">
+                            <span class="card-title">Çözülen Soru</span>
+                            <span class="card-val" id="today-total-questions">0 / 120</span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Today's Routine List -->
+                <div class="section-title-wrap">
+                    <h3><i class="fa-solid fa-calendar-day icon-accent"></i> Bugünün Programı</h3>
+                    <span class="phase-badge" id="current-phase-badge">Evre 1: Konu Ağırlıklı</span>
+                </div>
+                <div class="routine-list" id="today-routine-list">
+                    <!-- Dynamic tasks will go here -->
+                </div>
+
+                <!-- Fast Question Adder -->
+                <div class="section-title-wrap">
+                    <h3><i class="fa-solid fa-circle-plus icon-accent"></i> Hızlı Soru Ekle</h3>
+                </div>
+                <div class="quick-question-grid">
+                    <div class="quick-q-card item-turkce">
+                        <div class="q-header">
+                            <span class="subject-name">Türkçe</span>
+                            <span class="q-count" id="quick-q-turkce">0</span>
+                        </div>
+                        <span class="q-desc">Sadece Soru Çözümü</span>
+                        <div class="q-actions">
+                            <button onclick="adjustQuestions('turkce', -10)" class="btn-minus">-10</button>
+                            <button onclick="adjustQuestions('turkce', 10)" class="btn-plus">+10</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-q-card item-matematik">
+                        <div class="q-header">
+                            <span class="subject-name">Matematik</span>
+                            <span class="q-count" id="quick-q-matematik">0</span>
+                        </div>
+                        <span class="q-desc">Sadece Soru Çözümü</span>
+                        <div class="q-actions">
+                            <button onclick="adjustQuestions('matematik', -10)" class="btn-minus">-10</button>
+                            <button onclick="adjustQuestions('matematik', 10)" class="btn-plus">+10</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-q-card item-geometri">
+                        <div class="q-header">
+                            <span class="subject-name">Geometri</span>
+                            <span class="q-count" id="quick-q-geometri">0</span>
+                        </div>
+                        <span class="q-desc">Sadece Soru Çözümü</span>
+                        <div class="q-actions">
+                            <button onclick="adjustQuestions('geometri', -5)" class="btn-minus">-5</button>
+                            <button onclick="adjustQuestions('geometri', 5)" class="btn-plus">+5</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-q-card item-tarih">
+                        <div class="q-header">
+                            <span class="subject-name">Tarih</span>
+                            <span class="q-count" id="quick-q-tarih">0</span>
+                        </div>
+                        <span class="q-desc">Konu + Soru</span>
+                        <div class="q-actions">
+                            <button onclick="adjustQuestions('tarih', -10)" class="btn-minus">-10</button>
+                            <button onclick="adjustQuestions('tarih', 10)" class="btn-plus">+10</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-q-card item-cografya">
+                        <div class="q-header">
+                            <span class="subject-name">Coğrafya</span>
+                            <span class="q-count" id="quick-q-cografya">0</span>
+                        </div>
+                        <span class="q-desc">Konu + Soru</span>
+                        <div class="q-actions">
+                            <button onclick="adjustQuestions('cografya', -10)" class="btn-minus">-10</button>
+                            <button onclick="adjustQuestions('cografya', 10)" class="btn-plus">+10</button>
+                        </div>
+                    </div>
+
+                    <div class="quick-q-card item-vatandasilik">
+                        <div class="q-header">
+                            <span class="subject-name">Vatandaşlık</span>
+                            <span class="q-count" id="quick-q-vatandaslik">0</span>
+                        </div>
+                        <span class="q-desc">Konu (Az Süre) + Soru</span>
+                        <div class="q-actions">
+                            <button onclick="adjustQuestions('vatandaslik', -5)" class="btn-minus">-5</button>
+                            <button onclick="adjustQuestions('vatandaslik', 5)" class="btn-plus">+5</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: TIMELINE / CALENDAR -->
+            <section id="tab-timeline" class="tab-pane">
+                <div class="timeline-header">
+                    <h2>85 Günlük Çalışma Yol Haritası</h2>
+                    <p>85 günü verimli 3 evreye böldük. İstediğin güne tıklayıp o günün programını inceleyebilir ve
+                        güncelleyebilirsin.</p>
+                </div>
+
+                <div class="phases-summary">
+                    <div class="phase-card p1">
+                        <div class="p-num">Evre 1</div>
+                        <div class="p-days">1 - 30. Günler</div>
+                        <div class="p-desc">Konu Çalışması Ağırlıklı (Tarih & Coğrafya odaklı, Vatandaşlık başlangıcı,
+                            Türkçe/Mat/Geo soru çözümü)</div>
+                    </div>
+                    <div class="phase-card p2">
+                        <div class="p-num">Evre 2</div>
+                        <div class="p-days">31 - 60. Günler</div>
+                        <div class="p-desc">Tekrar & Hızlanma (Branş denemeleri, konu eksikleri kapatma, soru
+                            çözümlerini artırma)</div>
+                    </div>
+                    <div class="phase-card p3">
+                        <div class="p-num">Evre 3</div>
+                        <div class="p-days">61 - 85. Günler</div>
+                        <div class="p-desc">Genel Deneme Kampı (Her gün gerçek sınav provası deneme, deneme analizi ve
+                            nokta atışı tekrarlar)</div>
+                    </div>
+                </div>
+
+                <div class="day-filter-bar">
+                    <button class="filter-btn active" onclick="filterDays('all')">Tümü</button>
+                    <button class="filter-btn" onclick="filterDays('phase1')">Evre 1</button>
+                    <button class="filter-btn" onclick="filterDays('phase2')">Evre 2</button>
+                    <button class="filter-btn" onclick="filterDays('phase3')">Evre 3</button>
+                </div>
+
+                <div class="days-timeline-grid" id="days-grid">
+                    <!-- 85 Days will be dynamically generated here -->
+                </div>
+            </section>
+
+            <!-- SECTION 3: TOPIC TRACKER -->
+            <section id="tab-topics" class="tab-pane">
+                <div class="topics-header">
+                    <h2>Detaylı Konu Takibi</h2>
+                    <p>Tarih, Coğrafya ve Vatandaşlık derslerinin tüm sınav konularını buradan takip et. Her aşamayı
+                        tamamladıkça işaretle.</p>
+                </div>
+
+                <!-- Subject Tabs -->
+                <div class="subject-toggle-bar">
+                    <button class="sub-toggle-btn active" data-target="topics-turkce">
+                        <i class="fa-solid fa-book"></i> Türkçe
+                    </button>
+                    <button class="sub-toggle-btn" data-target="topics-matematik">
+                        <i class="fa-solid fa-calculator"></i> Matematik
+                    </button>
+                    <button class="sub-toggle-btn" data-target="topics-geometri">
+                        <i class="fa-solid fa-shapes"></i> Geometri
+                    </button>
+                    <button class="sub-toggle-btn" data-target="topics-tarih">
+                        <i class="fa-solid fa-landmark"></i> Tarih
+                    </button>
+                    <button class="sub-toggle-btn" data-target="topics-cografya">
+                        <i class="fa-solid fa-earth-americas"></i> Coğrafya
+                    </button>
+                    <button class="sub-toggle-btn" data-target="topics-vatandaslik">
+                        <i class="fa-solid fa-scale-balanced"></i> Vatandaşlık
+                    </button>
+                </div>
+
+                <!-- Türkçe Topics Content -->
+                <div id="topics-turkce" class="subject-topics-content">
+                    <div class="subject-stat-card">
+                        <span class="lbl">Türkçe İlerlemesi</span>
+                        <div class="sub-progress-row">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill color-turkce" id="turkce-progress-bar" style="width: 0%">
+                                </div>
+                            </div>
+                            <span id="turkce-progress-text">0/13 Konu</span>
+                        </div>
+                    </div>
+                    <div class="topic-list-group" id="turkce-topics-list">
+                        <!-- Dynamic Turkish Topics -->
+                    </div>
+                </div>
+
+                <!-- Matematik Topics Content -->
+                <div id="topics-matematik" class="subject-topics-content">
+                    <div class="subject-stat-card">
+                        <span class="lbl">Matematik İlerlemesi</span>
+                        <div class="sub-progress-row">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill color-matematik" id="matematik-progress-bar"
+                                    style="width: 0%"></div>
+                            </div>
+                            <span id="matematik-progress-text">0/17 Konu</span>
+                        </div>
+                    </div>
+                    <div class="topic-list-group" id="matematik-topics-list">
+                        <!-- Dynamic Math Topics -->
+                    </div>
+                </div>
+
+                <!-- Geometri Topics Content -->
+                <div id="topics-geometri" class="subject-topics-content">
+                    <div class="subject-stat-card">
+                        <span class="lbl">Geometri İlerlemesi</span>
+                        <div class="sub-progress-row">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill color-geometri" id="geometri-progress-bar"
+                                    style="width: 0%"></div>
+                            </div>
+                            <span id="geometri-progress-text">0/8 Konu</span>
+                        </div>
+                    </div>
+                    <div class="topic-list-group" id="geometri-topics-list">
+                        <!-- Dynamic Geometry Topics -->
+                    </div>
+                </div>
+
+                <!-- Tarih Topics Content -->
+                <div id="topics-tarih" class="subject-topics-content active-content">
+                    <div class="subject-stat-card">
+                        <span class="lbl">Tarih İlerlemesi</span>
+                        <div class="sub-progress-row">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill color-tarih" id="tarih-progress-bar" style="width: 0%">
+                                </div>
+                            </div>
+                            <span id="tarih-progress-text">0/11 Konu</span>
+                        </div>
+                    </div>
+                    <div class="topic-list-group" id="tarih-topics-list">
+                        <!-- Dynamic History Topics -->
+                    </div>
+                </div>
+
+                <!-- Coğrafya Topics Content -->
+                <div id="topics-cografya" class="subject-topics-content">
+                    <div class="subject-stat-card">
+                        <span class="lbl">Coğrafya İlerlemesi</span>
+                        <div class="sub-progress-row">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill color-cografya" id="cografya-progress-bar"
+                                    style="width: 0%"></div>
+                            </div>
+                            <span id="cografya-progress-text">0/8 Konu</span>
+                        </div>
+                    </div>
+                    <div class="topic-list-group" id="cografya-topics-list">
+                        <!-- Dynamic Geography Topics -->
+                    </div>
+                </div>
+
+                <!-- Vatandaşlık Topics Content -->
+                <div id="topics-vatandaslik" class="subject-topics-content">
+                    <div class="subject-stat-card">
+                        <span class="lbl">Vatandaşlık İlerlemesi</span>
+                        <div class="sub-progress-row">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill color-vatandaslik" id="vatandaslik-progress-bar"
+                                    style="width: 0%"></div>
+                            </div>
+                            <span id="vatandaslik-progress-text">0/8 Konu</span>
+                        </div>
+                    </div>
+                    <div class="topic-list-group" id="vatandaslik-topics-list">
+                        <!-- Dynamic Citizenship Topics -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3.5: STUDY TIMER / STOPWATCH -->
+            <section id="tab-timer" class="tab-pane">
+                <div class="timer-header">
+                    <h2>Sayaç ve Kronometre</h2>
+                    <p>Çalışma ve mola sürelerini takip et, çalışma sürelerini otomatik olarak derslerine ekle.</p>
+                </div>
+
+                <div class="timer-counter-card">
+                    <div class="widget-header">
+                        <h3><i class="fa-solid fa-stopwatch icon-accent"></i> Çalışma Modülü</h3>
+                        <div class="widget-tabs">
+                            <button class="w-tab-btn active"
+                                onclick="studyModule.switchWidgetTab('timer')">Kronometre</button>
+                            <button class="w-tab-btn" onclick="studyModule.switchWidgetTab('counter')">Geri
+                                Sayım</button>
+                        </div>
+                    </div>
+
+                    <!-- Çalışma Seçenekleri -->
+                    <div class="session-settings-row">
+                        <div class="setting-item">
+                            <label>Tür</label>
+                            <div class="toggle-group timer-type-toggle">
+                                <button class="toggle-btn active" id="session-type-study"
+                                    onclick="studyModule.setSessionType('study')">Ders</button>
+                                <button class="toggle-btn" id="session-type-break"
+                                    onclick="studyModule.setSessionType('break')">Mola</button>
+                            </div>
+                        </div>
+                        <div class="setting-item" id="subject-select-container">
+                            <label>Ders</label>
+                            <select id="session-subject-select" class="timer-select-dropdown">
+                                <option value="turkce">Türkçe</option>
+                                <option value="matematik">Matematik</option>
+                                <option value="geometri">Geometri</option>
+                                <option value="tarih">Tarih</option>
+                                <option value="cografya">Coğrafya</option>
+                                <option value="vatandaslik">Vatandaşlık</option>
+                                <option value="general">Diğer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kronometre Bölümü -->
+                    <div id="widget-timer-content" class="widget-content active">
+                        <div class="timer-display" id="timer-display">00:00:00</div>
+                        <div class="timer-controls">
+                            <button id="btn-timer-toggle" class="btn-timer-primary" onclick="studyModule.toggleTimer()">
+                                <i class="fa-solid fa-play"></i> Başlat
+                            </button>
+                            <button class="btn-timer-secondary" onclick="studyModule.resetTimer()">
+                                <i class="fa-solid fa-rotate-left"></i> Sıfırla
+                            </button>
+                            <button id="btn-timer-save" class="btn-timer-success" onclick="studyModule.saveTimerTime()"
+                                disabled>
+                                <i class="fa-solid fa-floppy-disk"></i> Süreyi Ekle
+                            </button>
+                        </div>
+                        <span class="timer-tip">* Sürenizi durdurup "Süreyi Ekle" diyerek seçtiğiniz derse
+                            ekleyebilirsiniz.</span>
+                    </div>
+
+                    <!-- Geri Sayım Bölümü -->
+                    <div id="widget-counter-content" class="widget-content">
+                        <div class="preset-timer-row" id="preset-timer-row">
+                            <!-- Presetler Javascript ile dinamik oluşturulacak -->
+                        </div>
+
+                        <!-- Manuel Geri Sayım Girişi -->
+                        <div class="manual-countdown-row">
+                            <div class="modern-number-input-wrapper">
+                                <input type="number" id="countdown-manual-minutes" min="1" max="600"
+                                    placeholder="Dakika girin" class="timer-manual-input">
+                                <div class="number-nav">
+                                    <div class="number-button number-up" onclick="document.getElementById('countdown-manual-minutes').stepUp()"><i class="fa-solid fa-chevron-up"></i></div>
+                                    <div class="number-button number-down" onclick="document.getElementById('countdown-manual-minutes').stepDown()"><i class="fa-solid fa-chevron-down"></i></div>
+                                </div>
+                            </div>
+                            <button class="btn-timer-secondary btn-manual-set"
+                                onclick="studyModule.setManualCountdownMinutes()">Ayarla</button>
+                        </div>
+
+                        <div class="timer-display" id="countdown-display">25:00</div>
+
+                        <div class="timer-controls">
+                            <button id="btn-countdown-toggle" class="btn-timer-primary"
+                                onclick="studyModule.toggleCountdown()">
+                                <i class="fa-solid fa-play"></i> Başlat
+                            </button>
+                            <button class="btn-timer-secondary" onclick="studyModule.resetCountdown()">
+                                <i class="fa-solid fa-rotate-left"></i> Sıfırla
+                            </button>
+                            <button id="btn-countdown-save" class="btn-timer-success"
+                                onclick="studyModule.saveCountdownTime()" disabled>
+                                <i class="fa-solid fa-floppy-disk"></i> Süreyi Ekle
+                            </button>
+                        </div>
+
+                        <!-- Ambiyans Sesleri & Pomodoro Döngü Paneli -->
+                        <div class="ambient-sounds-panel" style="margin-top: 20px; width: 100%; display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--border-color); padding-top: 15px; margin-bottom: 5px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">
+                                    <i class="fa-solid fa-headphones icon-accent"></i> Ambiyans Sesleri
+                                </span>
+                                <span id="pomodoro-rounds-display" style="font-size: 0.72rem; font-weight: 600; color: var(--primary);">Döngü: 1 / 4</span>
+                            </div>
+                            <div class="sound-buttons-row" style="display: flex; gap: 8px; width: 100%;">
+                                <button class="sound-btn" id="sound-btn-rain" onclick="studyModule.toggleSound('rain')">
+                                    <i class="fa-solid fa-cloud-showers-water"></i> Yağmur
+                                </button>
+                                <button class="sound-btn" id="sound-btn-wind" onclick="studyModule.toggleSound('wind')">
+                                    <i class="fa-solid fa-wind"></i> Rüzgar
+                                </button>
+                                <button class="sound-btn" id="sound-btn-focus" onclick="studyModule.toggleSound('focus')">
+                                    <i class="fa-solid fa-wave-square"></i> Derin Odak
+                                </button>
+                            </div>
+                        </div>
+
+                        <span class="timer-tip">* Geri sayımı başlatabilir veya bitirdiğinizde süreyi bugün çalışma
+                            sürenize ekleyebilirsiniz.</span>
+                    </div>
+
+                    <!-- Bugünün Süre Dağılımı -->
+                    <div class="timer-breakdown-section">
+                        <div class="breakdown-header" onclick="studyModule.toggleBreakdownList()">
+                            <span><i class="fa-solid fa-chart-pie icon-accent"></i> Bugünün Süre Dağılımı</span>
+                            <i class="fa-solid fa-chevron-down toggle-icon" id="breakdown-toggle-icon"></i>
+                        </div>
+                        <div class="breakdown-list" id="timer-breakdown-list" style="display: none;">
+                            <!-- Dinamik olarak doldurulacak -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manuel Süre Ekleme Kartı -->
+                <div class="timer-counter-card" style="margin-top: 20px;">
+                    <div class="widget-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left icon-accent"></i> Geçmiş Süre Ekle</h3>
+                    </div>
+                    <div class="session-settings-row" style="flex-direction: column; gap: 12px; width: 100%;">
+                        <div style="display: flex; gap: 16px; width: 100%;">
+                            <div class="setting-item" style="flex: 1;">
+                                <label for="manual-subject-select">Ders</label>
+                                <select id="manual-subject-select" class="timer-select-dropdown">
+                                    <option value="turkce">Türkçe</option>
+                                    <option value="matematik">Matematik</option>
+                                    <option value="geometri">Geometri</option>
+                                    <option value="tarih">Tarih</option>
+                                    <option value="cografya">Coğrafya</option>
+                                    <option value="vatandaslik">Vatandaşlık</option>
+                                    <option value="general">Diğer</option>
+                                    <option value="break">Mola</option>
+                                </select>
+                            </div>
+                            <div class="setting-item" style="flex: 1;">
+                                <label for="manual-minutes-input">Çalışılan Süre (Dakika)</label>
+                                <div class="modern-number-input-wrapper">
+                                    <input type="number" id="manual-minutes-input" min="1" max="600" placeholder="Örn: 45"
+                                        class="timer-manual-input">
+                                    <div class="number-nav">
+                                        <div class="number-button number-up" onclick="document.getElementById('manual-minutes-input').stepUp()"><i class="fa-solid fa-chevron-up"></i></div>
+                                        <div class="number-button number-down" onclick="document.getElementById('manual-minutes-input').stepDown()"><i class="fa-solid fa-chevron-down"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-timer-primary" onclick="studyModule.addManualStudyMinutes()"
+                            style="width: 100%; border: none; padding: 10px 0; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px;">
+                            <i class="fa-solid fa-plus"></i> Manuel Süre Ekle
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: QUESTIONS STATS -->
+            <section id="tab-questions" class="tab-pane">
+                <div class="stats-header">
+                    <h2>Soru Çözüm Analizi</h2>
+                    <p>Günlük çözdüğün soru sayılarını gör ve Türkçe, Matematik ve Geometri alanlarındaki soru çözüm
+                        hedeflerini izle.</p>
+                </div>
+
+                <div class="stats-goal-card">
+                    <div class="goal-circle-container">
+                        <svg class="circular-progress" viewBox="0 0 100 100">
+                            <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                            <circle class="fg-circle" id="weekly-goal-circle" cx="50" cy="50" r="40"
+                                style="stroke-dashoffset: 251.2;"></circle>
+                        </svg>
+                        <div class="circle-inner-text">
+                            <span class="number" id="stats-total-today">0</span>
+                            <span class="label">Bugün Toplam</span>
+                        </div>
+                    </div>
+                    <div class="goal-details">
+                        <h4>Günlük Hedef: <strong id="stats-daily-target">120 Soru</strong></h4>
+                        <p>Türkçe, Matematik ve Geometri için sadece soru çözümü yapıp hızlanmalısın. Tarih ve Coğrafya
+                            için ise pekiştirici soru çözümleri yapmalısın.</p>
+                    </div>
+                </div>
+
+                <!-- Statistics Bar Charts -->
+                <div class="chart-container">
+                    <h3>Son 7 Günlük Dağılım</h3>
+                    <div class="bar-chart" id="weekly-bar-chart">
+                        <!-- Will generate 7 bars dynamically -->
+                    </div>
+                </div>
+
+                <!-- Rozetler ve Başarılar Bölümü -->
+                <div class="achievements-section" style="margin-top: 25px; margin-bottom: 25px;">
+                    <div class="section-title-wrap">
+                        <h3><i class="fa-solid fa-trophy icon-accent"></i> KPSS Başarı Rozetleri</h3>
+                    </div>
+                    <div class="badges-grid" id="badges-grid">
+                        <!-- Dynamic badges rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- History Log Table -->
+                <div class="history-log-section">
+                    <div class="section-title-wrap">
+                        <h3>Geçmiş Günlük Skorlar</h3>
+                    </div>
+                    <div class="log-list" id="history-log-list">
+                        <!-- Dynamic list of previous day records -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SETTINGS -->
+            <section id="tab-settings" class="tab-pane">
+                <div class="settings-header">
+                    <h2>Ayarlar ve Profil</h2>
+                    <p>Çalışma programı parametrelerini özelleştir veya verilerini yedekle/sıfırla.</p>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Profil ve Hedefler</h3>
+                    <div class="settings-item">
+                        <label for="user-name-input">Adın</label>
+                        <input type="text" id="user-name-input" value="Ahmet">
+                    </div>
+                    <div class="settings-item">
+                        <label for="daily-target-input">Günlük Soru Hedefi</label>
+                        <input type="number" id="daily-target-input" value="120" min="50" max="500">
+                    </div>
+                    <div class="settings-item">
+                        <label for="daily-study-hours-input">Günlük Çalışma Süresi Hedefi (Saat)</label>
+                        <input type="number" id="daily-study-hours-input" value="7" min="4" max="12">
+                    </div>
+                    <div class="settings-item">
+                        <label for="active-day-select">Bulunduğun Gün</label>
+                        <select id="active-day-select">
+                            <!-- Options 1 to 85 dynamic -->
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="settings-group">
+                    <h3>Veri Yönetimi</h3>
+                    <div class="btn-group">
+                        <button class="settings-btn btn-primary" onclick="exportData()"><i
+                                class="fa-solid fa-download"></i> Verileri Yedekle (JSON)</button>
+                        <button class="settings-btn btn-secondary"
+                            onclick="document.getElementById('import-file').click()"><i class="fa-solid fa-upload"></i>
+                            Yedekten Yükle</button>
+                        <input type="file" id="import-file" style="display:none" onchange="importData(event)">
+                        <button class="settings-btn btn-danger" onclick="resetAllData()"><i
+                                class="fa-solid fa-trash-can"></i> Tüm İlerlemeyi Sıfırla</button>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>KPSS Günlük Takip Sistemi Hakkında</h4>
+                    <p> </p>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar (Mobile Native Style) -->
+        <nav class="app-nav">
+            <button class="nav-item active" data-tab="tab-dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Ana Sayfa</span>
+            </button>
+            <button class="nav-item" data-tab="tab-timer">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>Sayaç</span>
+            </button>
+            <button class="nav-item" data-tab="tab-timeline">
+                <i class="fa-solid fa-calendar-alt"></i>
+                <span>Günler</span>
+            </button>
+            <button class="nav-item" data-tab="tab-topics">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Konular</span>
+            </button>
+            <button class="nav-item" data-tab="tab-questions">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Sorular</span>
+            </button>
+            <button class="nav-item" data-tab="tab-settings">
+                <i class="fa-solid fa-gears"></i>
+                <span>Ayarlar</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-message">Değişiklikler kaydedildi!</div>
+
+    <!-- Day details Modal -->
+    <div class="modal-backdrop" id="day-modal" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modal-day-title">Gün 1 Programı</h3>
+                <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section-title">Program Detayı</div>
+                <div class="modal-routine-list" id="modal-routine-list">
+                    <!-- Routine generated here -->
+                </div>
+                <div class="modal-section-title" style="margin-top:20px;">Soru Çözümü</div>
+                <div class="modal-q-inputs" id="modal-q-inputs">
+                    <!-- Q inputs generated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn btn-secondary" onclick="closeModal()">Kapat</button>
+                <button class="modal-btn btn-primary" onclick="saveModalChanges()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Pop-up Modal -->
+    <div class="modal-backdrop" id="alarm-modal" style="display: none; z-index: 3000;">
+        <div class="modal-container alarm-modal-container">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bell icon-accent animate-wiggle"></i> Süre Tamamlandı!</h3>
+                <button class="close-btn" onclick="studyModule.stopAlarm()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body alarm-modal-body">
+                <div class="alarm-icon-wrap">
+                    <i class="fa-solid fa-stopwatch animate-pulse"></i>
+                </div>
+                <h4 id="alarm-modal-message">Çalışma süreniz başarıyla tamamlandı!</h4>
+                <p>Odaklanma süreniz bitti. Şimdi hak ettiğiniz bir mola verebilir ya da süreyi kaydetmeye devam
+                    edebilirsiniz.</p>
+            </div>
+            <div class="modal-footer alarm-modal-footer">
+                <button class="modal-btn btn-secondary" onclick="studyModule.stopAlarm()">Kapat</button>
+                <button class="modal-btn btn-primary" onclick="studyModule.saveSessionFromAlarm()">Süreyi Kaydet ve
+                    Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=1.0.1"></script>
+</body>
+
+</html>
